@@ -165,7 +165,7 @@
           {% if m != 0 %}{% set fa_suffix = '_'~m %}{% else %}{% set fa_suffix = '' %}{% endif %}
           link.setAttribute('href', "/fa-status{{ fa_suffix }}/");
         </script>
-        <input type="text" id="flighaware--key" name="flightaware--key" class="form-control w-75"
+        <input type="text" id="flightaware--key" name="flightaware--key" class="form-control w-75"
                placeholder="Piaware key" value="{{ list_value_by_tags(["flightaware", "key"], m) }}" />
         <button type="submit" class="btn btn-primary mt-1" name="flightaware--submit" value="{{stay}}">Request
           key</button>

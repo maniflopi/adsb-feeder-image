@@ -105,13 +105,13 @@
                {% if is_enabled('is_acars_feeder') %} checked {% endif %}> ACARS / VDL2</button>
         <div class="row inner w-100 d-none mx-2 mt-1 d-flex">
           <div>
-            <label class="form-check-label" for="acarsdec"><input type="checkbox" class="me-2" name="acarsdec" {% if is_enabled('acarsdec') %} checked {% endif %}
+            <label class="form-check-label" ><input type="checkbox" class="me-2" name="acarsdec" {% if is_enabled('acarsdec') %} checked {% endif %}
               >{% if env_value_by_tag('acars_feed_id') != "" %}{{ env_value_by_tag('acars_feed_id') }}
               {% else %}<span class="initials_class"></span>-<span class="airport_icao"></span>-ACARS{% endif %}</label><br>
-            <label class="form-check-label" for="acarsdec2"><input type="checkbox" class="me-2" name="acarsdec2" {% if is_enabled('acarsdec2') %} checked {% endif %}
+            <label class="form-check-label" ><input type="checkbox" class="me-2" name="acarsdec2" {% if is_enabled('acarsdec2') %} checked {% endif %}
               >{% if env_value_by_tag('acars_2_feed_id') != "" %}{{ env_value_by_tag('acars_2_feed_id') }}
               {% else %}<span class="initials_class"></span>-<span class="airport_icao"></span>-ACARS2{% endif %}</label><br>
-            <label class="form-check-label" for="dumpvdl2"><input type="checkbox" class="me-2" name="dumpvdl2" {% if is_enabled('dumpvdl2') %} checked {% endif %}
+            <label class="form-check-label" ><input type="checkbox" class="me-2" name="dumpvdl2" {% if is_enabled('dumpvdl2') %} checked {% endif %}
               >{% if env_value_by_tag('vdl2_feed_id') != "" %}{{ env_value_by_tag('vdl2_feed_id') }}
               {% else %}<span class="initials_class"></span>-<span class="airport_icao"></span>-VDL2{% endif %}</label>
           </div>
@@ -122,11 +122,11 @@
                {% if is_enabled('is_hfdl_feeder') %} checked {% endif %}> HFDL</button>
         <div class="row inner w-100 d-none mx-2 mt-1 d-flex">
           <div>
-            <label class="form-check-label" for="dumphfdl"><input type="checkbox" class="me-2" name="dumphfdl"
+            <label class="form-check-label" ><input type="checkbox" class="me-2" name="dumphfdl"
                      {% if is_enabled('dumphfdl') %} checked {% endif %}
                      >{% if env_value_by_tag('hfdl_feed_id') != "" %}{{ env_value_by_tag('hfdl_feed_id') }}
                     {% else %}<span class="initials_class"></span>-<span class="airport_icao"></span>-HFDL (SDR){% endif %}</label>
-            <label class="form-check-label" for="hfdlobserver"><input type="checkbox" class="me-2" name="hfdlobserver"
+            <label class="form-check-label" ><input type="checkbox" class="me-2" name="hfdlobserver"
                      {% if is_enabled('hfdlobserver') %} checked {% endif %}
                      >{% if env_value_by_tag('hfdlobserver_feed_id') != "" %}{{ env_value_by_tag('hfdlobserver_feed_id') }}
                     {% else %}<span class="initials_class"></span>-<span class="airport_icao"></span>-HFDL (WEB-888){% endif %}</label>
@@ -138,8 +138,8 @@
                {% if is_enabled('is_ais_feeder') %} checked {% endif %}> AIS</button>
         <div class="row inner w-100 d-none mx-2 mt-1 d-flex">
           <div>
-            <label class="form-check-label">{% if env_value_by_tag('ais_station_name') != "" %}{{ env_value_by_tag('ais_station_name') }}
-            {% else %}<span class="initials_class"></span>-<span class="airport_icao"></span>-AIS{% endif %}
+            <span class="form-check-label">{% if env_value_by_tag('ais_station_name') != "" %}{{ env_value_by_tag('ais_station_name') }}
+            {% else %}<span class="initials_class"></span>-<span class="airport_icao"></span>-AIS{% endif %}</span>
           </div>
         </div>
       </div>

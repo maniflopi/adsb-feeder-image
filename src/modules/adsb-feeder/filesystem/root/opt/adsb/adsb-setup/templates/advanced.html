@@ -49,9 +49,9 @@
     <form id="temp_sensor_form" method="POST">
       <div class="row align-items-center">
         <div class="col-8">
-          <label for="temp_sensor_enable">
+          <span>
             A small number of temperature sensors for ambient temperature monitoring are supported.
-          </label>
+          </span>
         </div>
         <div class="col-4">
           <button type="submit" class="btn btn-primary mx-auto w-100" name="temp_sensor_enable" value="go" onclick="show_temp_sensor_dialog(); return false;">Enable temp sensor</button>
@@ -96,9 +96,9 @@
     <form method="POST" onsubmit="show_spinner(); return true;">
       <div class="row align-items-center">
         <div class="col-8">
-          <label for="temp_sensor_disable">
+          <span>
             Disable temperature sensor support.
-          </label>
+          </span>
         </div>
         <div class="col-4">
           <button type="submit" class="btn btn-primary mx-auto w-100" name="temp_sensor_disable" value="go">Disable temp sensor</button>
@@ -119,7 +119,7 @@
         <div class="modal-body">
           <div class="row">
             <div class="col-12 d-flex">
-              <label class="flex-grow-1">Sensor type</label>
+              <span class="flex-grow-1">Sensor type</span>
               {% if env_value_by_tag('board_name').startswith('Raspberry Pi') %}
               <label class="mx-1"><input id="has_dht22" type="radio" name="tempsensor" value="dht22"> DHT11 / DHT22</label>
               {% endif %}
@@ -164,9 +164,9 @@
           </div>
         </div>
         <div class="col-8 my-1">
-          <label for="skystats--enable">
+          <span>
             Enable Skystats
-          </label>
+          </span>
         </div>
         <div class="col-4 my-1">
           <button type="submit" class="btn btn-primary mx-auto w-100" name="skystats--enable" value="go">Enable</button>
@@ -189,9 +189,9 @@
           </div>
         </div>
         <div class="col-6 my-1">
-          <label for="skystats--disable">
+          <span>
             Skystats
-          </label>
+          </span>
         </div>
         <div class="col-3 my-1">
           <button type="submit" class="btn btn-secondary mx-auto w-100" name="skystats--disable" formnovalidate
@@ -396,7 +396,7 @@
     <form method="POST">
       <div class="row align-items-center">
         <div class="col-4">
-          <label>Auto-reboot</label>
+          <span>Auto-reboot</span>
         </div>
         <div class="col-4">
           {% if is_enabled('reboot_on_missing_sdr') %}
@@ -465,9 +465,9 @@
               <!-- first ACARS -->
               {% if not is_enabled('acarsdec') %}
               <div class="col-8 my-1">
-                <label for="acarsdec--enable">
+                <span>
                   Enable first analog ACARS decoder
-                </label>
+                </span>
               </div>
               <div class="col-4 my-1">
                 <button type="submit" class="btn btn-primary mx-auto w-100" name="acarsdec--enable"
@@ -475,9 +475,9 @@
               </div>
               {% else %}
               <div class="col-6 my-1">
-                <label for="acarsdec--disable">
+                <span>
                   First analog ACARS decoder
-                </label>
+                </span>
               </div>
               <div class="col-3 my-1">
                 <button type="submit" class="btn btn-secondary mx-auto w-100" name="acarsdec--disable"
@@ -536,9 +536,9 @@
               {% if not is_enabled('acarsdec2') %}
               <!-- second ACARS -->
               <div class="col-8 my-1">
-                <label for="acarsdec2--enable">
+                <span>
                   Enable second analog ACARS decoder (to allow covering the rarely used frequencies below 130MHz - which is rarely useful outside of the US)
-                </label>
+                </span>
               </div>
               <div class="col-4 my-1">
                 <button type="submit" class="btn btn-primary mx-auto w-100" name="acarsdec2--enable"
@@ -546,9 +546,9 @@
               </div>
               {% else %}
               <div class="col-6 my-1">
-                <label for="acarsdec2--disable">
+                <span>
                   Second analog ACARS decoder
-                </label>
+                </span>
               </div>
               <div class="col-3 my-1">
                 <button type="submit" class="btn btn-secondary mx-auto w-100" name="acarsdec2--disable"
@@ -595,9 +595,9 @@
               {% if not is_enabled('dumpvdl2') %}
               <!-- VDL Mode 2 -->
               <div class="col-8 my-1">
-                <label for="dumpvdl2--enable">
+                <span>
                   Enable VDL Mode 2 decoder
-                </label>
+                </span>
               </div>
               <div class="col-4 my-1">
                 <button type="submit" class="btn btn-primary mx-auto w-100" name="dumpvdl2--enable"
@@ -605,9 +605,9 @@
               </div>
               {% else %}
               <div class="col-6 my-1">
-                <label for="dumpvdl2--disable">
+                <span>
                   VDL Mode 2 decoder
-                </label>
+                </span>
               </div>
               <div class="col-3 my-1">
                 <button type="submit" class="btn btn-secondary mx-auto w-100" name="dumpvdl2--disable"
@@ -667,18 +667,18 @@
               {% if not is_enabled('dumphfdl') %}
               <!-- HFDL -->
               <div class="col-8 my-1">
-                <label for="dumphfdl--enable">
+                <span>
                   Enable HFDL support
-                </label>
+                </span>
               </div>
               <div class="col-4 my-1">
                 <button type="submit" class="btn btn-primary mx-auto w-100" name="dumphfdl--enable" value="go">Enable</button>
               </div>
               {% else %}
               <div class="col-6 my-1">
-                <label for="dumphfdl--disable">
+                <span>
                   HFDL support
-                </label>
+                </span>
               </div>
               <div class="col-3 my-1">
                 <button type="submit" class="btn btn-secondary mx-auto w-100" name="dumphfdl--disable"
@@ -734,18 +734,18 @@
               {% if not is_enabled('hfdlobserver') %}
               <!-- HFDLOBSERVER -->
               <div class="col-8 my-1">
-                <label for="hfdlobserver--enable">
+                <span>
                   Enable hfdlobserver <small>(this requires a web-888 SDR on your network)</small>
-                </label>
+                </span>
               </div>
               <div class="col-4 my-1">
                 <button type="submit" class="btn btn-primary mx-auto w-100" name="hfdlobserver--enable" value="go">Enable</button>
               </div>
               {% else %}
               <div class="col-6 my-1">
-                <label for="hfdlobserver--disable">
+                <span>
                   hfdlobserver <small>(this requires a web-888 SDR on your network)</small>
-                </label>
+                </span>
               </div>
               <div class="col-3 my-1">
                 <button type="submit" class="btn btn-secondary mx-auto w-100" name="hfdlobserver--disable" formnovalidate
@@ -785,9 +785,9 @@
               {% if not is_enabled('acars2pos') %}
               <!-- ACARS2POS -->
               <div class="col-8 my-1">
-                <label for="acars2pos--enable">
+                <span>
                   Enable acars2pos <small>(showing ACARS/VDL2/HFDL positions on the ADS-B live map)</small>
-                </label>
+                </span>
               </div>
               <div class="col-4 my-1">
                 <button type="submit" class="btn btn-primary mx-auto w-100" name="acars2pos--enable" value="go"
@@ -795,9 +795,9 @@
               </div>
               {% else %}
               <div class="col-6 my-1">
-                <label for="acars2pos--disable">
+                <span>
                   acars2pos <small>(showing ACARS/VDL2/HFDL positions on the ADS-B live map)</small>
-                </label>
+                </span>
               </div>
               <div class="col-6 my-1">
                 <button type="submit" class="btn btn-secondary mx-auto w-100" name="acars2pos--disable" formnovalidate
@@ -813,9 +813,9 @@
               {% if env_value_by_tag('acarshub_data_path') == '/run/acars_data' %}
               <!-- ACARSHUB_TO_DISK -->
               <div class="col-8 my-1">
-                <label for="acarshub_to_disk">
+                <span>
                   Always keep acarshub data on disk (not recommended for sd-cards)
-                </label>
+                </span>
               </div>
               <div class="col-4 my-1">
                 <button type="submit" class="btn btn-primary mx-auto w-100" name="acarshub_to_disk" value="go">
@@ -824,9 +824,9 @@
               </div>
               {% else %}
               <div class="col-6 my-1">
-                <label for="acarshub_to_run">
+                <span>
                   Only save acarshub data to disk on shutdown
-                </label>
+                </span>
               </div>
               <div class="col-6 my-1">
                 <button type="submit" class="btn btn-primary mx-auto w-100" name="acarshub_to_run" value="go">
@@ -844,9 +844,9 @@
               {% if not is_enabled('shipfeeder') %}
               <!-- AIS -->
               <div class="col-8 my-1">
-                <label for="shipfeeder--enable">
+                <span>
                   Enable AIS / Shipfeeder
-                </label>
+                </span>
               </div>
               <div class="col-4 my-1">
                 <button type="submit" class="btn btn-primary mx-auto w-100" name="shipfeeder--enable"
@@ -854,9 +854,9 @@
               </div>
               {% else %}
               <div class="col-6 my-1">
-                <label for="shipfeeder--disable">
+                <span>
                   AIS / Shipfeeder
-                </label>
+                </span>
               </div>
               <div class="col-3 my-1">
                 <button type="submit" class="btn btn-secondary mx-auto w-100" name="shipfeeder--disable"
@@ -901,9 +901,9 @@
               {% if not is_enabled('show_ships_on_map') %}
               <!-- AIS_TO_TAR1090 -->
               <div class="col-8 my-1">
-                <label for="show_ships_on_map--enable">
+                <span>
                   Show ships on the ADS-B live map
-                </label>
+                </span>
               </div>
               <div class="col-4 my-1">
                 <button type="submit" class="btn btn-primary mx-auto w-100" name="show_ships_on_map--enable" value="go"
@@ -911,9 +911,9 @@
               </div>
               {% else %}
               <div class="col-6 my-1">
-                <label for="show_ships_on_map--disable">
+                <span>
                   Show ships on the ADS-B live map
-                </label>
+                </span>
               </div>
               <div class="col-6 my-1">
                 <button type="submit" class="btn btn-secondary mx-auto w-100" name="show_ships_on_map--disable" formnovalidate
@@ -927,9 +927,9 @@
             <div class="row border my-2">
               {% if not is_enabled('sonde') %}
               <div class="col-8 my-1">
-                <label for="sonde--enable">
+                <span>
                   Enable Radio Sonde
-                </label>
+                </span>
               </div>
               <div class="col-4 my-1">
                 <button type="submit" class="btn btn-primary mx-auto w-100" name="sonde--enable"
@@ -937,9 +937,9 @@
               </div>
               {% else %}
               <div class="col-6 my-1">
-                <label for="sonde--disable">
+                <span>
                   Radio Sonde
-                </label>
+                </span>
               </div>
               <div class="col-3 my-1">
                 <button type="submit" class="btn btn-secondary mx-auto w-100" name="sonde--disable"

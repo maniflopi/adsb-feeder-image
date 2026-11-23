@@ -120,9 +120,9 @@
     <form method="POST">
       <div class="row align-items-center">
         <div class="col-8">
-          <label for="turn_off_gpsd">
+          <span>
             Select this to stop using GPS derived location data.
-          </label>
+          </span>
         </div>
         <div class="col-4">
           <button type="submit" class="btn btn-primary mx-auto w-100" name="turn_off_gpsd" value="go">Update
@@ -137,9 +137,9 @@
     <form method="POST">
       <div class="row align-items-center">
         <div class="col-8">
-          <label for="turn_on_gpsd">
+          <span>
             You appear to have gpsd installed and configured. Select this to use GPS derived location data.
-          </label>
+          </span>
         </div>
         <div class="col-4">
           <button type="submit" class="btn btn-primary mx-auto w-100" name="turn_on_gpsd" value="go">Update
@@ -156,12 +156,12 @@
     <form method="POST" onsubmit="show_spinner(); return true;">
       <div class="row align-items-center">
         <div class="col-8">
-          <label for="no_config_link">If you want to share ONLY the map / statistics with others, but don't want to show
+          <span>If you want to share ONLY the map / statistics with others, but don't want to show
             them the link to the adsb.im feeder image home page (which allows them to change the configuration), you can
             disable it here. Please note that the user still can simply access that page by changing the port that they
             access your feeder on from {{ env_value_by_tag('tar1090port') }} to {{ env_value_by_tag('webport') }},
             unless you filter this out through some firewall settings (which isn't something this image supports).
-          </label>
+          </span>
         </div>
         <div class="col-4">
           <button type="submit" class="btn btn-primary mx-auto w-100" name="no_config_link" value="go">Disable config link</button>
@@ -175,10 +175,10 @@
     <form method="POST" onsubmit="show_spinner(); return true;">
       <div class="row align-items-center">
         <div class="col-8">
-          <label for="allow_config_link">Reenable the link to the adsb.im feeder image home page on the map page.
+          <span>Reenable the link to the adsb.im feeder image home page on the map page.
             Please make sure that both the map port {{ env_value_by_tag('tar1090port') }} and the feeder UI port
             {{ env_value_by_tag('webport') }} are accessible to users.
-          </label>
+          </span>
         </div>
         <div class="col-4">
           <button type="submit" class="btn btn-primary mx-auto w-100" name="allow_config_link" value="go">Enable config link</button>
@@ -193,10 +193,10 @@
     <form method="POST" onsubmit="show_spinner(); return true;">
       <div class="row align-items-center">
         <div class="col-8">
-          <label for="disable_parallel_docker">
+          <span>
             Disabling concurrent downloads can be helpful on slow connections to avoid update
             failures or improve update speed slightly.
-          </label>
+          </span>
         </div>
         <div class="col-4">
           <button type="submit" class="btn btn-primary mx-auto w-100" name="disable_parallel_docker" value="go">
@@ -211,11 +211,11 @@
     <form method="POST" onsubmit="show_spinner(); return true;">
       <div class="row align-items-center">
         <div class="col-8">
-          <label for="enable_parallel_docker">
+          <span>
             Concurrent downloads are the default behavior and work well on most connections.
             However, not using concurrent downloads can be helpful on slow connections to avoid
             update failures or improve update speed slightly.
-          </label>
+          </span>
         </div>
         <div class="col-4">
           <button type="submit" class="btn btn-primary mx-auto w-100" name="enable_parallel_docker" value="go">
@@ -231,9 +231,9 @@
     <form method="POST" onsubmit="show_spinner(); return true;">
       <div class="row align-items-center">
         <div class="col-8">
-          <label for="docker_ipv6--disable">
+          <span>
               The docker bridge network has been configured to enable IPv6.
-          </label>
+          </span>
         </div>
         <div class="col-4">
           <button type="submit" class="btn btn-primary mx-auto w-100" name="docker_ipv6--disable" value="go">
@@ -248,10 +248,10 @@
     <form method="POST" onsubmit="show_spinner(); return true;">
       <div class="row align-items-center">
         <div class="col-8">
-          <label for="docker_ipv6--enable">
+          <span>
               The docker bridge network by default does not have IPv6 enabled.
               Rare connectivity issues make it useful to enable it, in general this is not recommended.
-          </label>
+          </span>
         </div>
         <div class="col-4">
           <button type="submit" class="btn btn-primary mx-auto w-100" name="docker_ipv6--enable" value="go">
@@ -266,10 +266,10 @@
     <form method="POST" onsubmit="show_spinner(); return true;">
       <div class="row align-items-center">
         <div class="col-8">
-          <label for="sdrplay_ignore_serial--{% if is_enabled('sdrplay_ignore_serial') %}disable{% else %}enable{% endif %}">
+          <span>
               Some SDRPlay / RSP devices will not always show up with serial.
               If only one SDRPlay device is connected, enable this option to ignore the serial.
-          </label>
+          </span>
         </div>
         <div class="col-4">
           <button type="submit" class="btn btn-primary mx-auto w-100"
@@ -286,10 +286,10 @@
     <form method="POST" onsubmit="show_spinner(); return true;">
       <div class="row align-items-center">
         <div class="col-8">
-          <label for="telegraf_adsb">
+          <span>
             Generally unsupported option to enable telegraf in the image. Only enable this if you really
             understand what you are doing.
-          </label>
+          </span>
         </div>
         <div class="col-4">
           <button type="submit" class="btn btn-primary mx-auto w-100" name="telegraf_adsb--{% if is_enabled('telegraf_adsb') %}disable{% else %}enable{% endif %}" value="go">

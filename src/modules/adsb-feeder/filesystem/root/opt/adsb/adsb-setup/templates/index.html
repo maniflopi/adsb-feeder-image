@@ -253,9 +253,9 @@
   <div class="col-12 mb-4">
     <div id="update_block">
       <h5 class="mt-1">Update {% if env_value_by_tag('aggregator_choice') != 'nonadsb' %}ADS-B{% else %}SDR{% endif %} Feeder Software</h5>
-      <label for="update_feeder_aps">
+      <span>
           Update the web UI, setup apps, and containers to the latest beta or stable version.
-      </label>
+      </span>
       <div class="mt-2">
           <span onclick="$('#update_explain').toggleClass('d-none'); $(this).find('.toggle-icon').text($('#update_explain').hasClass('d-none') ? '▶' : '▼'); return false;"
                 style="cursor: pointer;">

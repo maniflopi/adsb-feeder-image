@@ -92,7 +92,7 @@
     No SDRs found. If you have SDRs attached to the computer this software is running on, then a reboot may be
     required before the web UI can see the SDRs.
   </div>
-  <div class="col-12 gy-2 gx-3 align-items-center" id="remote_sdr"
+  <div class="col-12 gy-2 gx-3 align-items-center" id="remote_sdr_row"
        {% if is_enabled('stage2') or env_value_by_tag('1090serial') != '' or is_enabled('airspy') %}style="display: none;"
        {% endif %}>
     <label class="form-label" for="remote_sdr">
@@ -121,7 +121,7 @@
       <div class="modal-body">
         <div class="row">
           <div class="col-12 d-flex">
-            <label class="flex-grow-1">Used for</label>
+            <span class="flex-grow-1">Used for</span>
             {% if env_value_by_tag('aggregator_choice') != 'nonadsb' %}
             <label class="mx-1"><input id="usage1090" type="radio" name="usage" value="1090"> 1090</label>
             {% if is_enabled('stage2') %}<label class="mx-1"><input id="usage1090_2" type="radio" name="usage" value="1090_2"> 1090_2</label>{% endif %}
@@ -136,7 +136,7 @@
             <label class="mx-1"><input id="usageother" type="radio" name="usage" value="other"> Other</label>
           </div>
           <div class="col-12" id="gain_container">
-            <label class="col-12 mt-2">Gain</label>
+            <span class="col-12 mt-2">Gain</span>
             <label for="sdrgain" id="gain_label"class="col-12 col-sm-9">
             </label>
             <input class="col-10 col-sm-2 ms-3" id="sdrgain" name="sdrgain" type="text" style="height: 2rem;" value="" />

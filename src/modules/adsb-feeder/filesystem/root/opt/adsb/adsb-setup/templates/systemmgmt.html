@@ -40,11 +40,11 @@
     <form method="POST" onsubmit="show_spinner(); return true;">
       <div class="row align-items-center">
         <div class="col-12 mb-2">
-          <label for="root_password">
+          <span>
             If you need to be able to log into the image as root user (and really, you almost never should need to),
             click on 'Show Password', copy the random password shown, and then click 'Accept'.<br/>
             After that you'll be able to log in as root using an SSH client (e.g. PuTTY on Windows or <code>ssh</code> on macOS or Linux).
-          </label>
+          </span>
         </div>
         <div class="col-8">
           <div class="collapse" id="showrpw">
@@ -94,7 +94,7 @@
     <form method="POST" onsubmit="show_spinner(); return true;">
       <div class="row align-items-center">
         <div class="col-12 mb-2">
-          <label>
+          <span>
             Protect the web interface with a username and password.
             When enabled, both the main setup app and recovery app will require authentication.
             {% if env_value_by_tag('web_auth_enabled') %}
@@ -104,7 +104,7 @@
             password set up and tested before enabling this, or you risk permanently locking
             yourself out of this image if you misplace the password.
             {% endif %}
-          </label>
+          </span>
         </div>
         {% if not env_value_by_tag('web_auth_enabled') %}
         <div class="col-12 mb-2">
@@ -113,12 +113,12 @@
           <label class="form-label" for="web_auth_username">Username</label>
         </div>
         <div class="col-12 mb-2">
-          <label for="auth_password">
+          <span>
             The system provides you with a password to use with that user name. Click on 'Show Password', copy the random
             password shown, and then click 'Enable Authentication'.<br />
             Note, this is the only time you will be shown this password. So make sure that you copy it to a safe place
             (e.g. a password manager) or you will lock yourself out of this UI.
-          </label>
+          </span>
         </div>
         <div class="col-8">
           <div class="collapse" id="show_auth_pwd">
@@ -153,12 +153,12 @@
     <form method="POST" onsubmit="show_spinner(); return true;">
       <div class="row align-items-center">
         <div class="col-8">
-          <label for="hotspot">
+          <span>
               When there is no network connectivity, this image provides
               a wifi hotspot to configure wifi.
               This feature is currently
               {% if hotspot_enabled %}enabled{% else %}disabled{% endif %}.
-          </label>
+          </span>
         </div>
         <div class="col-4">
           <button type="submit" class="btn btn-primary mx-auto w-100" name="toggle_hotspot" value="go">
@@ -173,16 +173,16 @@
     <form method="POST" onsubmit="show_spinner(); return true;">
       <div class="row align-items-center">
         <div class="col-8">
-          <label for="shutdown">Shutdown the feeder. Most boards won't turn off power by themselves.
-          </label>
+          <span>Shutdown the feeder. Most boards won't turn off power by themselves.
+          </span>
         </div>
         <div class="col-4">
           <button type="submit" class="btn btn-primary mx-auto w-100" name="shutdown" value="wait">Shutdown</button>
         </div>
         <div class="col-8">
-          <label for="reboot">Reboot the feeder. Some boards are not able to reboot
+          <span>Reboot the feeder. Some boards are not able to reboot
             without manually power cycling.
-          </label>
+          </span>
         </div>
         <div class="col-4">
           <button type="submit" class="btn btn-primary mx-auto w-100" name="reboot" value="wait">Reboot</button>
@@ -196,9 +196,9 @@
       <div class="row align-items-center">
         <div class="col-8">
           <div class="row align-items-center ms-1">
-            <label for="log_persistence_toggle">Currently the log is {% if not persistent_journal %}not {% endif %}
+            <span>Currently the log is {% if not persistent_journal %}not {% endif %}
               written to disk.
-            </label>
+            </span>
           </div>
         </div>
         <div class="col-4">
@@ -249,7 +249,7 @@
     <form method="POST" onsubmit="show_spinner(); return true;">
       <div class="row align-items-center">
         <div class="col-8">
-          <label for="update_feeder_aps">Update to the current ADS-B feeder software (i.e. the
+          <span>Update to the current ADS-B feeder software (i.e. the
             web UI, setup apps, and containers). Either the latest beta or stable version.
             {% if channel != "" %} Additionally, you can try to update to the latest state of the {{ channel }}
             branch. This is typically far less tested and may not work at all. Please make sure to create a
@@ -257,7 +257,7 @@
             If this update brings in new container images, even with a fast internet connection this can easily
             take more than ten minutes to complete. The web UI will pause while the update is running, but the
             feeder apps will only be briefly interrupted once all new components have been downloaded.
-          </label>
+          </span>
         </div>
         <div class="col-4">
           <div class="row mx-auto gy-2">
@@ -279,9 +279,9 @@
     <form method="POST" onsubmit="show_spinner(); return true;">
       <div class="row align-items-center">
         <div class="col-12">
-          <label for="restart_containers">Typically this shouldn't be necessary, but occasionally it
+          <span>Typically this shouldn't be necessary, but occasionally it
             seems that for whatever reason a container doesn't pick up a setting or gets otherwise stuck.
-          </label>
+          </span>
         </div>
         <div class="row align-items-center">
           <div class="col-8">
@@ -325,7 +325,7 @@
         </div>
         {% else %}
         <div class="col-8">
-          <input class="form-control mx-auto w-100" id="zerotier_disable" name="zerotier_disable" type="text">
+          <input class="form-control mx-auto w-100" id="zerotier_disable" aria-label="Zerotier network id" name="zerotier_disable" type="text">
           To <strong>disable</strong> Zerotier, enter "disable" and press Submit.
         </div>
         {% endif %}
@@ -345,7 +345,7 @@
     <form method="POST" onsubmit="show_spinner(); return true;">
       <div class="row align-items-center">
         <div class="col-12 mb-2">
-          <label for="tailscale">
+          <span>
             Tailscale support allows to connect your ADS-B Feeder to your own tailnet.
             {% if env_value_by_tag("tailscale_name") == "" %}<br />In order to do this, we will start
             the <code>tailscale</code> client on the feeder SBC and then redirect you back here and add a link
@@ -362,11 +362,11 @@
             You can add options like a specific <code>--login-server</code> below. But please note that
             <code>--authkey</code> isn't supported at this point.
             {% endif %}
-          </label>
+          </span>
         </div>
         {% if (env_value_by_tag("tailscale_name") =="" and env_value_by_tag("tailscale_ll") =="") or not tailscale_running %}
         <div class="col-8">
-          <input class="form-control mx-auto w-100" id="tailscale_extras" name="tailscale_extras" type="text"
+          <input class="form-control mx-auto w-100" id="tailscale_extras" aria-label="Extra tailscale arguments" name="tailscale_extras" type="text"
                  value="{{ env_value_by_tag('tailscale_extras') }}"
                  placeholder="Enter additional tailscale options you need">
         </div>
@@ -407,7 +407,7 @@
                  value="{{ env_value_by_tag('netbird_management_url') }}" placeholder="Management URL">
         </div>
         <div class="col-4">
-          <input class="form-control mx-auto w-100" id="netbird_setup_key" name="netbird_setup_key" type="text"
+          <input class="form-control mx-auto w-100" id="netbird_setup_key" aria-label="NetBird setup key" name="netbird_setup_key" type="text"
                  value="" placeholder="Setup Key" required>
         </div>
         <div class="col-4">
@@ -466,14 +466,14 @@
         </div>
         <div class="col-4">
           <div class="dropdown">
-            <input class="form-control wifi-ssid-input" id="wifi_ssid" name="wifi_ssid" type="text" placeholder="SSID" required
+            <input class="form-control wifi-ssid-input" id="wifi_ssid" aria-label="WiFi network name" name="wifi_ssid" type="text" placeholder="SSID" required
                    autocomplete="off" onclick="showWifiDropdown()">
             <ul class="dropdown-menu w-100" id="wifi_dropdown" style="max-height: 200px; overflow-y: auto;">
             </ul>
           </div>
         </div>
         <div class="col-4">
-          <input class="form-control mx-auto w-100" id="wifi_password" name="wifi_password" type="text" placeholder="Password">
+          <input class="form-control mx-auto w-100" id="wifi_password" aria-label="WiFi password" name="wifi_password" type="text" placeholder="Password">
         </div>
         <div class="col-4">
           <button type="submit" class="btn btn-primary mx-auto w-100" name="wifi" value="stay">Apply</button>

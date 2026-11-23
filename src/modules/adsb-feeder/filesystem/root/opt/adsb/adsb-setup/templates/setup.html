@@ -86,8 +86,9 @@
     <div>Simply click the button for each data type you want to track -- you can always change this later.</div>
     <div class="row">
       <div class="col-12 col-md-6 col-lg-4 mt-2">
-        <button type="button" class="btn btn-primary w-100 with-checkbox" id="adsb_button" data-mdb-ripple-init><input type="checkbox" class="me-2" name="is_adsb_feeder" id="is_adsb_feeder"
-               {% if env_value_by_tag("is_adsb_feeder") %} checked {% endif %}> ADS-B</button>
+        <input type="checkbox" class="btn-check" name="is_adsb_feeder" id="is_adsb_feeder"
+               {% if env_value_by_tag("is_adsb_feeder") %} checked {% endif %} autocomplete="off">
+    <label class="btn btn-outline-primary w-100" for="is_adsb_feeder">ADS-B</label>
         <div class="row inner w-100 d-none mx-2">
           Select the type of feeder (explanations below):
           <label class="form-check-label" for="adsb_integrated"><input type="radio" name="aggregator_choice" id="adsb_integrated" value="individual" class="me-2"
@@ -101,32 +102,34 @@
         </div>
       </div>
       <div class="col-12 col-md-6 col-lg-4 mt-2">
-        <button type="button" class="btn btn-primary w-100 with-checkbox" data-mdb-ripple-init><input type="checkbox" class="me-2" name="is_acars_feeder"
-               {% if is_enabled('is_acars_feeder') %} checked {% endif %}> ACARS / VDL2</button>
+        <input type="checkbox" class="btn-check" name="is_acars_feeder" id="is_acars_feeder"
+               {% if is_enabled('is_acars_feeder') %} checked {% endif %} autocomplete="off">
+    <label class="btn btn-outline-primary w-100" for="is_acars_feeder">ACARS / VDL2</label>
         <div class="row inner w-100 d-none mx-2 mt-1 d-flex">
           <div>
-            <label class="form-check-label" ><input type="checkbox" class="me-2" name="acarsdec" {% if is_enabled('acarsdec') %} checked {% endif %}
+            <label class="form-check-label" ><input type="checkbox" class="me-2" name="acarsdec" id="acarsdec" {% if is_enabled('acarsdec') %} checked {% endif %}
               >{% if env_value_by_tag('acars_feed_id') != "" %}{{ env_value_by_tag('acars_feed_id') }}
               {% else %}<span class="initials_class"></span>-<span class="airport_icao"></span>-ACARS{% endif %}</label><br>
-            <label class="form-check-label" ><input type="checkbox" class="me-2" name="acarsdec2" {% if is_enabled('acarsdec2') %} checked {% endif %}
+            <label class="form-check-label" ><input type="checkbox" class="me-2" name="acarsdec2" id="acarsdec2" {% if is_enabled('acarsdec2') %} checked {% endif %}
               >{% if env_value_by_tag('acars_2_feed_id') != "" %}{{ env_value_by_tag('acars_2_feed_id') }}
               {% else %}<span class="initials_class"></span>-<span class="airport_icao"></span>-ACARS2{% endif %}</label><br>
-            <label class="form-check-label" ><input type="checkbox" class="me-2" name="dumpvdl2" {% if is_enabled('dumpvdl2') %} checked {% endif %}
+            <label class="form-check-label" ><input type="checkbox" class="me-2" name="dumpvdl2" id="dumpvdl2" {% if is_enabled('dumpvdl2') %} checked {% endif %}
               >{% if env_value_by_tag('vdl2_feed_id') != "" %}{{ env_value_by_tag('vdl2_feed_id') }}
               {% else %}<span class="initials_class"></span>-<span class="airport_icao"></span>-VDL2{% endif %}</label>
           </div>
         </div>
       </div>
       <div class="col-12 col-md-6 col-lg-4 mt-2">
-        <button type="button" class="btn btn-primary w-100 with-checkbox" data-mdb-ripple-init><input type="checkbox" class="me-2" name="is_hfdl_feeder"
-               {% if is_enabled('is_hfdl_feeder') %} checked {% endif %}> HFDL</button>
+        <input type="checkbox" class="btn-check" name="is_hfdl_feeder" id="is_hfdl_feeder"
+               {% if is_enabled('is_hfdl_feeder') %} checked {% endif %} autocomplete="off">
+    <label class="btn btn-outline-primary w-100" for="is_hfdl_feeder">HFDL</label>
         <div class="row inner w-100 d-none mx-2 mt-1 d-flex">
           <div>
-            <label class="form-check-label" ><input type="checkbox" class="me-2" name="dumphfdl"
+            <label class="form-check-label" ><input type="checkbox" class="me-2" name="dumphfdl" id="dumphfdl"
                      {% if is_enabled('dumphfdl') %} checked {% endif %}
                      >{% if env_value_by_tag('hfdl_feed_id') != "" %}{{ env_value_by_tag('hfdl_feed_id') }}
                     {% else %}<span class="initials_class"></span>-<span class="airport_icao"></span>-HFDL (SDR){% endif %}</label>
-            <label class="form-check-label" ><input type="checkbox" class="me-2" name="hfdlobserver"
+            <label class="form-check-label" ><input type="checkbox" class="me-2" name="hfdlobserver" id="hfdlobserver"
                      {% if is_enabled('hfdlobserver') %} checked {% endif %}
                      >{% if env_value_by_tag('hfdlobserver_feed_id') != "" %}{{ env_value_by_tag('hfdlobserver_feed_id') }}
                     {% else %}<span class="initials_class"></span>-<span class="airport_icao"></span>-HFDL (WEB-888){% endif %}</label>
@@ -134,8 +137,9 @@
         </div>
       </div>
       <div class="col-12 col-md-6 col-lg-4 mt-2">
-        <button type="button" class="btn btn-primary w-100 with-checkbox" data-mdb-ripple-init><input type="checkbox" class="me-2" name="is_ais_feeder"
-               {% if is_enabled('is_ais_feeder') %} checked {% endif %}> AIS</button>
+        <input type="checkbox" class="btn-check" name="is_ais_feeder" id="is_ais_feeder"
+               {% if is_enabled('is_ais_feeder') %} checked {% endif %} autocomplete="off">
+    <label class="btn btn-outline-primary w-100" for="is_ais_feeder">AIS</label>
         <div class="row inner w-100 d-none mx-2 mt-1 d-flex">
           <div>
             <span class="form-check-label">{% if env_value_by_tag('ais_station_name') != "" %}{{ env_value_by_tag('ais_station_name') }}
@@ -144,8 +148,9 @@
         </div>
       </div>
       <div class="col-12 col-md-6 col-lg-4 mt-2">
-        <button type="button" class="btn btn-primary w-100 with-checkbox" data-mdb-ripple-init><input type="checkbox" class="me-2" name="is_sonde_feeder"
-               {% if is_enabled('is_sonde_feeder') %} checked {% endif %}> SONDE</button>
+        <input type="checkbox" class="btn-check" name="is_sonde_feeder" id="is_sonde_feeder"
+               {% if is_enabled('is_sonde_feeder') %} checked {% endif %} autocomplete="off">
+    <label class="btn btn-outline-primary w-100" for="is_sonde_feeder">SONDE</label>
       </div>
       <div class="col-12 col-md-6 col-lg-4 mt-2 d-none" id="initials_div">
         <label class="form-check-label" for="initials">Initials for non-ADS-B station names:

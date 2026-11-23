@@ -270,3 +270,30 @@ footer .kofi-icon {
     width: auto;
 }
 
+
+/* MDB defines .btn-check but does not hide the input, so the radio would keep
+   floating over the button: this is Bootstrap's own rule. The ring replaces
+   what the radio dot used to say, since the buttons themselves are unchanged. */
+.btn-check {
+  position: absolute;
+  clip: rect(0, 0, 0, 0);
+  pointer-events: none;
+}
+/* Unselected: MDB's outline text is #628dd5, 3.34:1 on white and 3.95:1 on the
+   dark background. One tone per theme passes instead - 4.77:1 and 5.58:1, and
+   the dark one is MDB's own --mdb-link-color. */
+.btn-check + .btn.btn-outline-primary {
+  color: #3b71ca;
+}
+[data-mdb-theme="dark"] .btn-check + .btn.btn-outline-primary {
+  color: #89aadf;
+  border-color: #89aadf;
+}
+/* Selected: solid. Listed after, and theme-scoped as well, so it keeps winning
+   over the rule above in both themes. */
+.btn-check:checked + .btn.btn-outline-primary,
+[data-mdb-theme="dark"] .btn-check:checked + .btn.btn-outline-primary {
+  background-color: #3b71ca;
+  border-color: #3b71ca;
+  color: #fff;
+}
